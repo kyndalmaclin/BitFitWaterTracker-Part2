@@ -2,89 +2,55 @@
 package com.example.bitfitwatertracker
 
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var database: WaterDatabase
-    private lateinit var adapter: WaterAdapter
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_main)
 
-        val glassesInput =
-            findViewById<EditText>(R.id.glassesInput)
-
-        val saveButton =
-            findViewById<Button>(R.id.saveButton)
-
-        val recyclerView =
-            findViewById<RecyclerView>(R.id.waterRecyclerView)
-
-        database = WaterDatabase.getDatabase(this)
-
-        adapter = WaterAdapter(emptyList())
-
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = adapter
-
-        // Automatically display saved entries
-        database.waterEntryDao()
-            .getAllEntries()
-            .observe(this) { entries ->
-                adapter.updateEntries(entries)
-            }
-
-        // Save a new water entry
-        saveButton.setOnClickListener {
-
-            val glasses =
-                glassesInput.text.toString().toIntOrNull()
-
-            if (glasses == null || glasses <= 0) {
-                Toast.makeText(
-                    this,
-                    "Please enter a valid number",
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
-
-            val date = SimpleDateFormat(
-                "MMM dd, yyyy",
-                Locale.getDefault()
-            ).format(Date())
-
-            val entry = WaterEntry(
-                glasses = glasses,
-                date = date
+        val bottomNavigation =
+            findViewById<BottomNavigationView>(
+                R.id.bottomNavigation
             )
 
-            lifecycleScope.launch {
-                withContext(Dispatchers.IO) {
-                    database.waterEntryDao().insert(entry)
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(
+                    R.id.fragmentContainer,
+                    WaterTrackerFragment()
+                )
+                .commit()
+        }
+
+        bottomNavigation.setOnItemSelectedListener { item ->
+
+            when (item.itemId) {
+
+                R.id.nav_water_tracker -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(
+                            R.id.fragmentContainer,
+                            WaterTrackerFragment()
+                        )
+                        .commit()
+                    true
                 }
 
-                glassesInput.text.clear()
+                R.id.nav_dashboard -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(
+                            R.id.fragmentContainer,
+                            DashboardFragment()
+                        )
+                        .commit()
+                    true
+                }
 
-                Toast.makeText(
-                    this@MainActivity,
-                    "Water entry saved!",
-                    Toast.LENGTH_SHORT
-                ).show()
+                else -> false
             }
         }
     }

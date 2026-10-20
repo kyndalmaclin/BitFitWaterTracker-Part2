@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="#F0F9FF">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="💧 My Water Dashboard"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#176B9A"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your hydration progress at a glance!"
+        android:textSize="16sp"
+        android:textColor="#647779"
+        android:gravity="center"
+        android:layout_marginBottom="40dp"/>
+
+    <TextView
+        android:id="@+id/totalGlassesText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total Glasses: 0"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#176B9A"
+        android:gravity="center"
+        android:padding="20dp"
+        android:background="#D9F0FF"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:id="@+id/totalEntriesText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total Entries: 0"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#176B9A"
+        android:gravity="center"
+        android:padding="20dp"
+        android:background="#D9F0FF"/>
+
+</LinearLayout>
